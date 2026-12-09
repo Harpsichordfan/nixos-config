@@ -1,21 +1,42 @@
 { pkgs, ... }:
 
+let
+  myR = pkgs.rWrapper.override {
+    packages = with pkgs.rPackages; [
+      tidyverse
+      ggplot2
+      dplyr
+      data_table
+      knitr
+      rmarkdown
+      shiny
+      devtools
+    ];
+  };
+
+  myRStudio = pkgs.rstudioWrapper.override {
+    packages = with pkgs.rPackages; [
+      tidyverse
+      ggplot2
+      dplyr
+      knitr
+      rmarkdown
+    ];
+  };
+
+in
 {
   home.packages = with pkgs; [
     kitty
     file-roller
     firefox
     libreoffice
-    webcord
     localsend
     loupe
     prismlauncher
-    audacity
-    cider-2
     obsidian
     freetube
     signal-desktop
-    quodlibet
     obs-studio
 
     wl-clipboard
@@ -36,9 +57,11 @@
     uv
     tree
     rclone
-    linecast
     neovim
 
+    myR
+    myRStudio
+  
     ffmpegthumbnailer
     unar
     jq

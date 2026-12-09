@@ -3,7 +3,7 @@
 {
   programs.git = {
     enable = true;
-    settings.user.name = "Samsel100";
-    settings.user.email = "luuktorn123@gmail.com";
+    settings.user.name = "Luuk";
+    settings.user.email = "luuktorn@gmail.com";
   };
 }

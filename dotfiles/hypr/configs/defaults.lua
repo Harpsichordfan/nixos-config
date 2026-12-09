@@ -1,0 +1,5 @@
+global terminal    = "kitty"
+global fileManager = "thunar"
+global menu        = "noctalia msg panel-toggle launcher"
+global browser = "firefox"
+global scriptsDir = "$HOME/nixos-config/scripts/"

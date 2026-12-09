@@ -1,0 +1,462 @@
+input {
+    keyboard {
+        xkb {
+            options "caps:escape"
+        }
+
+        numlock
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+        accel-speed 0.4
+    }
+
+    mouse {
+    }
+
+    trackpoint {
+
+    }
+
+    warp-mouse-to-focus
+    focus-follows-mouse max-scroll-amount="100%"
+}
+
+output "eDP-1" {
+    mode "3072x1920@60.000"
+    scale 1.2
+    transform "normal"
+}
+
+output "HDMI-A-1" {
+    mode "3840x2160@60.000"
+    scale 1
+    transform "normal"
+}
+
+layout {
+    gaps 8
+    center-focused-column "never"
+    always-center-single-column
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        off
+        width 4
+        active-color "#7fc8ff"
+        inactive-color "#505050"
+    }
+
+    border {
+        width 3
+        active-color "#89b4fa"
+        inactive-color "#585b70"
+        urgent-color "#f38ba8"
+    }
+
+    shadow {
+        off
+        softness 30
+        spread 5
+        offset x=0 y=5
+        color "#0007"
+    }
+
+    struts {
+
+    }
+
+    tab-indicator {
+        width 8
+        gap 8
+        corner-radius 5
+        length total-proportion=0.5
+        position "top"
+        place-within-column
+    }
+
+    background-color "transparent"
+}
+
+overview {
+    workspace-shadow {
+        off
+    }
+}
+
+workspace "a"
+workspace "b"
+workspace "c"
+workspace "d"
+
+blur {
+    off
+    passes 3
+    offset 3
+    noise 0
+    saturation 1
+}
+
+spawn-sh-at-startup "noctalia -d"
+spawn-sh-at-startup "$HOME/nixos-config/scripts/eyepause.sh"
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+prefer-no-csd
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+animations {
+    workspace-switch {
+        spring damping-ratio=0.8 stiffness=700 epsilon=0.0001
+    }
+
+    window-open {
+        duration-ms 150
+        curve "ease-out-expo"
+    }
+
+    window-close {
+        duration-ms 150
+        curve "ease-out-quad"
+    }
+
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+
+    window-movement {
+        spring damping-ratio=0.8 stiffness=700 epsilon=0.0001
+    }
+
+    window-resize {
+        spring damping-ratio=0.8 stiffness=700 epsilon=0.0001
+    }
+
+    config-notification-open-close {
+        spring damping-ratio=0.6 stiffness=1000 epsilon=0.001
+    }
+
+    exit-confirmation-open-close {
+        spring damping-ratio=0.6 stiffness=500 epsilon=0.01
+    }
+
+    screenshot-ui-open {
+        duration-ms 200
+        curve "ease-out-quad"
+    }
+
+    overview-open-close {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+
+    recent-windows-close {
+        spring damping-ratio=0.8 stiffness=1000 epsilon=0.001
+    }
+}
+
+window-rule {
+    geometry-corner-radius 15
+    clip-to-geometry true
+}
+
+window-rule {
+    match is-floating=true
+
+    shadow {
+        on
+        softness 20
+        spread 15
+        offset x=0 y=5
+        color "#0005"
+        inactive-color "#0005"
+    }
+}
+
+window-rule {
+    match app-id="thunar"
+    match app-id="kitty"
+    default-column-width { proportion 0.33333; }
+}
+
+window-rule {
+    match app-id="code"
+    default-column-width { proportion 0.66667; }
+}
+
+window-rule {
+    match app-id="Godot"
+    match app-id="Aseprite"  
+    default-column-width { proportion 1.0; }
+  }
+
+window-rule {
+    match app-id="org.pulseaudio.pavucontrol"
+    match app-id="blueman-manager"
+
+    open-floating true
+
+    default-window-height { proportion 0.5; }
+    default-column-width { proportion 0.25; }
+
+    default-floating-position x=0 y=8 relative-to="top"
+}
+
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+
+    open-floating true
+
+    default-window-height { proportion 0.75; }
+    default-column-width { proportion 0.5; }
+
+    default-floating-position x=0 y=8 relative-to="top"
+}
+
+window-rule {
+    match app-id="^thunar$" title=r#"^Rename"#
+
+    open-floating true
+    default-column-width { fixed 200; }
+    default-window-height { fixed 100; }
+}
+
+layer-rule {
+    match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+    background-effect {
+        blur false
+        xray false
+    }
+}
+
+binds {
+    // ============================================================
+    // Applications
+    // ============================================================
+
+    Mod+Q      { close-window; }
+
+    Mod+Return { spawn "kitty"; }
+    Mod+E { spawn "thunar"; }
+    Mod+B { spawn "firefox"; }
+    Mod+C { spawn-sh "code"; }
+    Mod+S { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+W  { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+    Mod+V { spawn-sh "noctalia msg panel-toggle control-center audio"; }
+    Mod+R { spawn-sh "noctalia msg panel-toggle yuuto/calculator:panel"; }
+    Mod+O { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    Mod+Shift+C { spawn-sh "noctalia msg settings-toggle"; }
+    Mod+Grave { spawn-sh "noctalia msg panel-toggle control-center"; }
+
+    Mod+Shift+S { spawn-sh "noctalia msg screenshot-region"; }
+    Mod+D { spawn-sh "noctalia msg plugin oldirtty/color_picker:service all pick"; }
+    Mod+Shift+D { spawn-sh "noctalia msg panel-toggle oldirtty/color_picker:panel"; }
+
+
+    // ============================================================
+    // System
+    // ============================================================
+
+    Ctrl+Alt+S allow-when-locked=true { spawn "systemctl" "suspend"; }
+    Ctrl+Alt+Q allow-when-locked=true { spawn "systemctl" "poweroff"; }
+
+    Ctrl+Alt+P { spawn-sh "noctalia msg panel-toggle session"; }
+    Ctrl+Alt+L { spawn-sh "noctalia msg session lock"; }
+
+
+    // ============================================================
+    // Layout / window state
+    // ============================================================
+
+    Mod+A     { fullscreen-window; }
+    Mod+Shift+A     { maximize-column; }
+    Mod+Space { toggle-window-floating; }
+
+    // ============================================================
+    // Focus
+    // ============================================================
+
+    Mod+H  { focus-column-left; }
+    Mod+L { focus-column-right; }
+    Mod+K    { focus-window-up; }
+    Mod+J  { focus-window-down; }
+
+    // ============================================================
+    // Move / swap
+    // ============================================================
+
+    Mod+Ctrl+H  { move-column-left; }
+    Mod+Ctrl+L { move-column-right; }
+    Mod+Ctrl+K    { move-window-up; }
+    Mod+Ctrl+J  { move-window-down; }
+
+    Mod+Alt+H  { consume-or-expel-window-left; }
+    Mod+Alt+L { consume-or-expel-window-right; }
+
+
+    // ============================================================
+    // Column resizing
+    // ============================================================
+
+    Mod+Shift+H {
+        set-column-width "-5%";
+    }
+
+    Mod+Shift+L {
+        set-column-width "+5%";
+    }
+
+    Mod+Shift+K {
+        set-window-height "-5%";
+    }
+
+    Mod+Shift+J {
+        set-window-height "+5%";
+    }
+
+    Mod+Semicolon {
+        switch-preset-column-width;
+    }
+
+    Mod+Shift+Semicolon {
+        switch-preset-column-width-back;
+    }
+
+
+    // ============================================================
+    // Workspaces
+    // ============================================================
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
+
+    Mod+Shift+1 { move-window-to-workspace 1; }
+    Mod+Shift+2 { move-window-to-workspace 2; }
+    Mod+Shift+3 { move-window-to-workspace 3; }
+    Mod+Shift+4 { move-window-to-workspace 4; }
+    Mod+Shift+5 { move-window-to-workspace 5; }
+    Mod+Shift+6 { move-window-to-workspace 6; }
+    Mod+Shift+7 { move-window-to-workspace 7; }
+    Mod+Shift+8 { move-window-to-workspace 8; }
+    Mod+Shift+9 { move-window-to-workspace 9; }
+    Mod+Shift+0 { move-window-to-workspace 10; }
+
+    Mod+WheelScrollDown cooldown-ms=20 { focus-workspace-down; }
+    Mod+WheelScrollUp   cooldown-ms=20 { focus-workspace-up; }
+
+    Mod+WheelScrollRight { focus-column-right; }
+    Mod+WheelScrollLeft  { focus-column-left; }
+
+    Mod+Ctrl+WheelScrollRight cooldown-ms=20 { move-column-right; }
+    Mod+Ctrl+WheelScrollLeft cooldown-ms=20  { move-column-left; }
+
+    Mod+Ctrl+WheelScrollDown cooldown-ms=20 { move-window-to-workspace-down; }
+    Mod+Ctrl+WheelScrollUp cooldown-ms=20  { move-window-to-workspace-up; }
+
+    Mod+Shift+BracketRight { move-workspace-down; }
+    Mod+Shift+BracketLeft { move-workspace-up; }
+
+    // ============================================================
+    // Media / brightness
+    // ============================================================
+
+    XF86AudioRaiseVolume allow-when-locked=true {
+        spawn-sh "noctalia msg volume-up";
+    }
+
+    XF86AudioLowerVolume allow-when-locked=true {
+        spawn-sh "noctalia msg volume-down";
+    }
+
+    XF86AudioMute allow-when-locked=true {
+        spawn-sh "noctalia msg volume-mute";
+    }
+
+    XF86MonBrightnessUp allow-when-locked=true {
+        spawn-sh "noctalia msg brightness-up";
+    }
+
+    XF86MonBrightnessDown allow-when-locked=true {
+        spawn-sh "noctalia msg brightness-down";
+    }
+
+    XF86AudioNext allow-when-locked=true {
+        spawn "playerctl" "next";
+    }
+
+    XF86AudioPause allow-when-locked=true {
+        spawn "playerctl" "play-pause";
+    }
+
+    XF86AudioPlay allow-when-locked=true {
+        spawn "playerctl" "play-pause";
+    }
+
+    XF86AudioPrev allow-when-locked=true {
+        spawn "playerctl" "previous";
+    }
+
+
+    // ============================================================
+    // Window switcher
+    // ============================================================
+
+    Mod+Tab repeat=false {
+        toggle-overview; 
+    }
+
+
+    // ============================================================
+    // Niri
+    // ============================================================
+
+    Mod+T { toggle-column-tabbed-display; }
+}
+
+layer-rule {
+    match namespace="^noctalia-wallpaper*"
+    place-within-backdrop true
+}
+
+recent-windows {
+    debounce-ms 750
+
+    open-delay-ms 150
+
+    highlight {
+        active-color "#89b4fa"
+        urgent-color "#f38ba8"
+        padding 30
+        corner-radius 10
+    }
+
+    previews {
+        max-height 480
+        max-scale 0.5
+    }
+
+    binds {
+        Alt+Tab {
+            next-window scope="workspace"; 
+        }
+    }
+}

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+exit_screensaver() {
+  pkill -x tte 2>/dev/null
+  exit 0
+}
+
+trap exit_screensaver SIGINT SIGTERM SIGHUP SIGQUIT
+
+printf '\033]11;rgb:00/00/00\007'
+sleep 0.5
+
+while true; do
+  tte -i ~/nixos-config/dotfiles/tte/logo.txt \
+    --frame-rate 120 --canvas-width 0 --canvas-height 0 --reuse-canvas --anchor-canvas c --anchor-text c \
+    --random-effect --exclude-effects dev_worm \
+    --no-eol --no-restore-cursor
+done

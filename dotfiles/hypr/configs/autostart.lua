@@ -1,0 +1,7 @@
+hl.on("hyprland.start", function ()
+  hl.exec_cmd("noctalia shell")
+  hl.exec_cmd("qs -c overview")
+  hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
+  hl.exec_cmd(scriptsDir .. "eyepause.sh")
+  hl.exec_cmd("sleep 3 && noctalia msg session lock")
+end)

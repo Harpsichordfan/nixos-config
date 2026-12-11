@@ -5,14 +5,17 @@
     enable = true;
 
     theme = {
-      package = pkgs.catppuccin-gtk.override {
-        variant = "mocha";
-        accents = [ "blue" ];
-        size = "standard";
-        tweaks = [ ];
-      };
+      # package = pkgs.catppuccin-gtk.override {
+      #   variant = "mocha";
+      #   accents = [ "blue" ];
+      #   size = "standard";
+      #   tweaks = [ ];
+      # };
 
-      name = "catppuccin-mocha-blue-standard";
+      # name = "catppuccin-mocha-blue-standard";
+
+      name = "Materia-dark";
+      package = pkgs.materia-theme;
     };
 
     iconTheme = {

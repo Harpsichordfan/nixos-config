@@ -43,10 +43,6 @@
 
         command rm -f -- "$tmp"
       }
-
-      if [[ -o interactive ]]; then
-        nitch
-      fi
     '';
   };
 }

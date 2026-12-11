@@ -38,6 +38,7 @@ in
     freetube
     signal-desktop
     obs-studio
+    gnome-text-editor
 
     wl-clipboard
     git

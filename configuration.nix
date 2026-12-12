@@ -1,8 +1,9 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   imports = [
     ./hardware-configuration.nix
+    inputs.luciole.nixosModules.default
   ];
 
   boot.loader.systemd-boot = {
@@ -115,6 +116,8 @@
   };
 
   hardware.graphics.enable = true;
+
+  programs.luciole.enable = true;
 
   programs.thunar.enable = true;
 

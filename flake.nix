@@ -9,9 +9,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-    };
+    noctalia.url = "github:noctalia-dev/noctalia";
+
+    luciole.url = "github:noctalia-dev/luciole/cachix";
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {

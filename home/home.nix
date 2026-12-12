@@ -16,7 +16,6 @@
     ./desktop/cursor.nix
     ./desktop/fonts.nix
     ./desktop/entries.nix
-    ./desktop/monitors.nix
   ];
 
   home.username = "luuk";

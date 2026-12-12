@@ -96,11 +96,6 @@ overview {
     }
 }
 
-workspace "a"
-workspace "b"
-workspace "c"
-workspace "d"
-
 blur {
     off
     passes 3
@@ -111,6 +106,7 @@ blur {
 
 spawn-sh-at-startup "noctalia -d"
 spawn-sh-at-startup "$HOME/nixos-config/scripts/eyepause.sh"
+spawn-at-startup "sh" "-c" "sleep 2; niri msg --json outputs | jq -e '.\"HDMI-A-1\".current_mode != null' >/dev/null && niri msg output eDP-1 off"
 
 hotkey-overlay {
     skip-at-startup
@@ -188,7 +184,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="thunar"
+    match app-id="luciole"
     match app-id="kitty"
     default-column-width { proportion 0.33333; }
 }
@@ -218,7 +214,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="^thunar$" title=r#"^Rename"#
+    match app-id="^luciole$" title=r#"^Rename"#
 
     open-floating true
     default-column-width { fixed 200; }
@@ -241,7 +237,7 @@ binds {
     Mod+Q      { close-window; }
 
     Mod+Return { spawn "kitty"; }
-    Mod+E { spawn "thunar"; }
+    Mod+E { spawn "luciole"; }
     Mod+B { spawn "firefox"; }
     Mod+C { spawn-sh "code"; }
     Mod+S { spawn-sh "noctalia msg panel-toggle launcher"; }
@@ -266,6 +262,10 @@ binds {
 
     Ctrl+Alt+P { spawn-sh "noctalia msg panel-toggle session"; }
     Ctrl+Alt+L { spawn-sh "noctalia msg session lock"; }
+
+    Ctrl+Alt+I {
+        spawn "sh" "-c" "niri msg --json outputs | jq -e '.\"eDP-1\".current_mode != null' >/dev/null && niri msg output eDP-1 off || niri msg output eDP-1 on"
+    }
 
 
     // ============================================================

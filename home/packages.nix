@@ -43,6 +43,7 @@ in
     signal-desktop
     obs-studio
     gnome-text-editor
+    evince
     reaper
 
     wl-clipboard

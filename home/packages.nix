@@ -1,28 +1,32 @@
+
 { pkgs, ... }:
 
 let
+  myRPackages = with pkgs.rPackages; [
+    tidyverse
+    ggplot2
+    dplyr
+    data_table
+    knitr
+    rmarkdown
+    shiny
+    devtools
+    binom
+    reshape2
+    car
+    epitools
+    multcomp
+    HistData
+  ];
+
   myR = pkgs.rWrapper.override {
-    packages = with pkgs.rPackages; [
-      tidyverse
-      ggplot2
-      dplyr
-      data_table
-      knitr
-      rmarkdown
-      shiny
-      devtools
-    ];
+    packages = myRPackages;
   };
 
   myRStudio = pkgs.rstudioWrapper.override {
-    packages = with pkgs.rPackages; [
-      tidyverse
-      ggplot2
-      dplyr
-      knitr
-      rmarkdown
-    ];
+    packages = myRPackages;
   };
+
 
 in
 {
@@ -39,6 +43,7 @@ in
     signal-desktop
     obs-studio
     gnome-text-editor
+    reaper
 
     wl-clipboard
     git

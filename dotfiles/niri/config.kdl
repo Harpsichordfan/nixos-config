@@ -263,7 +263,7 @@ binds {
     Ctrl+Alt+P { spawn-sh "noctalia msg panel-toggle session"; }
     Ctrl+Alt+L { spawn-sh "noctalia msg session lock"; }
 
-    Ctrl+Alt+I {
+    Ctrl+Alt+I allow-when-locked=true {
         spawn "sh" "-c" "niri msg --json outputs | jq -e '.\"eDP-1\".current_mode != null' >/dev/null && niri msg output eDP-1 off || niri msg output eDP-1 on"
     }
 

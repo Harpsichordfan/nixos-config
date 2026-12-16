@@ -121,11 +121,17 @@
 
   programs.luciole.enable = true;
 
-  programs.thunar.enable = true;
-
-  programs.thunar.plugins = with pkgs; [
-    thunar-archive-plugin
-  ];
+  xdg.portal = {
+    enable = true;
+    extraPortals = [
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+      pkgs.xdg-desktop-portal-gtk
+    ];
+    config.common = {
+      default = [ "gtk" ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+    };
+  };  
 
   programs.xfconf.enable = true;
 

@@ -392,6 +392,14 @@ binds {
         spawn-sh "noctalia msg brightness-down";
     }
 
+    Mod+equal allow-when-locked=true {
+        spawn-sh "noctalia msg brightness-up";
+    }
+
+    Mod+minus allow-when-locked=true {
+        spawn-sh "noctalia msg brightness-down";
+    }
+
     XF86AudioNext allow-when-locked=true {
         spawn "playerctl" "next";
     }
